@@ -1,0 +1,29 @@
+name: absensi-alfatahtalun
+services:
+  - name: web
+    type: web
+    runtime: node
+    plan: standard
+    build_command: npm install && npm run build
+    start_command: npm start
+    env:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8080
+    ports:
+      - port: 8080
+        protocol: http
+    health_check:
+      http:
+        path: /
+        port: 8080
+        check_interval: 30s
+        timeout: 10s
+        retries: 3
+    auto_deploy: true
+    instance_type: standard
+    regions:
+      - was
+      - fra
+      - sin
